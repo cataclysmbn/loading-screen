@@ -201,7 +201,6 @@ def submit() -> None:
             trailers += f"Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>\n"
         branch = f"submission/{number}"
         git("switch", "-C", branch)
-        new_mod = not path.parent.is_dir()
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
         git("add", "--", path.as_posix())
@@ -220,11 +219,6 @@ def submit() -> None:
         else:
             pr = gh("pr", "create", "--repo", repo, "--head", branch, "--title", subject, "--body", body)
             reply = f"Opened {pr} for review."
-        if new_mod:
-            reply += (
-                "\n\nNote: also open a PR in https://github.com/cataclysmbn/Cataclysm-BN adding"
-                ' `"loading_images": [ "loading/" ]` to this mod\'s `modinfo.json`, or the image won\'t show in game.'
-            )
         comment(reply)
     except Rejected as e:
         comment(f"Could not prepare image:\n\n{e}\n\nEdit this issue to try again.")
