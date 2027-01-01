@@ -13,5 +13,10 @@ Images are in Git LFS, laid out like the game's `data/` folder and named `<artis
 - `data/json/loading/` for the base game
 - `data/mods/<mod>/loading/` for a mod
 
-Every merge to `main` updates [`release`](../../releases/tag/release). Run `just loading-screens` in a Cataclysm-BN
-checkout to download it.
+Every merge to `main` are updated to [`release`](../../releases/tag/release). To download and apply them in your local Cataclysm-BN repository, run `just loading-screens`.
+
+## License
+
+- code: AGPL 3.0 only
+- individual loading screen arts: CC-BY-SA 3.0
+
